@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SalonBarberia.UI.Paginas.ClientesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Título de la página con Acrylic -->
+        <Border
+            Grid.Row="0"
+            Padding="16,12,16,12"
+            CornerRadius="8"
+            Background="{ThemeResource AcrylicCardBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE716;" FontSize="18" Foreground="{ThemeResource AccentTextBrush}" />
+                <TextBlock Text="Gestión de Clientes" Style="{StaticResource SectionHeaderTextBlockStyle}" Margin="0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Sección: Formulario de entrada -->
+        <Border
+            Grid.Row="1"
+            Padding="16"
+            CornerRadius="8"
+            Background="{ThemeResource CardSurfaceBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Spacing="12">
+                <Border
+                    Padding="10,6,10,6"
+                    CornerRadius="6"
+                    Background="{ThemeResource AccentGradientBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE710;" FontSize="14" Foreground="#FFFFFFFF" />
+                        <TextBlock Text="Registrar Nuevo Cliente" FontSize="14" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+                    <TextBox x:Name="TxtNombre" Header="Nombre completo" Width="260" />
+                    <TextBox x:Name="TxtTelefono" Header="Teléfono" Width="180" />
+                    <Button Click="BtnNuevo_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="Nuevo" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource AccentButtonStyle}" Click="BtnGuardar_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE74E;" FontSize="14" />
+                            <TextBlock Text="Guardar" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Click="BtnDesactivar_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE711;" FontSize="14" />
+                            <TextBlock Text="Desactivar" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Sección: Búsqueda y filtros con Acrylic -->
+        <Border
+            Grid.Row="2"
+            Padding="16"
+            CornerRadius="8"
+            Background="{ThemeResource AcrylicCardBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Spacing="10">
+                <Border
+                    Padding="10,6,10,6"
+                    CornerRadius="6"
+                    Background="{ThemeResource AccentGradientBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE71C;" FontSize="14" Foreground="#FFFFFFFF" />
+                        <TextBlock Text="Búsqueda y Filtros" FontSize="14" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                    </StackPanel>
+                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+                    <TextBox x:Name="TxtBuscar" Header="Buscar por nombre o teléfono" Width="260" />
+                    <Button Click="BtnBuscar_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE721;" FontSize="14" />
+                            <TextBlock Text="Buscar" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <CheckBox x:Name="ChkInactivos" Content="Mostrar inactivos" Checked="ChkInactivos_Changed" Unchecked="ChkInactivos_Changed" VerticalAlignment="Bottom" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Sección: Listado de clientes -->
+        <Border
+            Grid.Row="3"
+            Padding="16"
+            CornerRadius="8"
+            Background="{ThemeResource CardSurfaceBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Spacing="12">
+                <Border
+                    Padding="10,6,10,6"
+                    CornerRadius="6"
+                    Background="{ThemeResource SecondaryHeaderBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8FD;" FontSize="14" Foreground="#FFE8E8E8" />
+                        <TextBlock Text="Clientes Registrados" FontSize="14" FontWeight="SemiBold" Foreground="#FFE8E8E8" />
+                    </StackPanel>
+                </Border>
+
+                <ListView
+                    x:Name="LstClientes"
+                    SelectionChanged="LstClientes_SelectionChanged"
+                    BorderBrush="{ThemeResource SubtleBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Background="{ThemeResource ListSurfaceBrush}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="12"
+                                CornerRadius="6"
+                                Background="{ThemeResource CardItemSurfaceBrush}"
+                                BorderBrush="{ThemeResource SubtleBorderBrush}"
+                                BorderThickness="1"
+                                Margin="0,4,0,4">
+                                <Grid ColumnSpacing="16" Padding="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="280" />
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="100" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="Nombre" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                        <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="Teléfono" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                        <TextBlock Text="{Binding Telefono}" Foreground="#FFE8E8E8" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock Text="Estado" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                        <TextBlock Text="{Binding EstadoTexto}" FontWeight="SemiBold" Foreground="{ThemeResource StatusTextBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

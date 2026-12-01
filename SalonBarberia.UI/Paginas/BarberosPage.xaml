@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SalonBarberia.UI.Paginas.BarberosPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <Grid RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Título de la página con Acrylic -->
+        <Border
+            Grid.Row="0"
+            Padding="16,12,16,12"
+            CornerRadius="8"
+            Background="{ThemeResource AcrylicCardBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE77B;" FontSize="18" Foreground="{ThemeResource AccentTextBrush}" />
+                <TextBlock Text="Gestión de Barberos y Estilistas" Style="{StaticResource SectionHeaderTextBlockStyle}" Margin="0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Sección: Formulario de entrada -->
+        <Border
+            Grid.Row="1"
+            Padding="16"
+            CornerRadius="8"
+            Background="{ThemeResource CardSurfaceBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Spacing="12">
+                <Border
+                    Padding="10,6,10,6"
+                    CornerRadius="6"
+                    Background="{ThemeResource AccentGradientBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE710;" FontSize="14" Foreground="#FFFFFFFF" />
+                        <TextBlock Text="Registrar Nuevo Barbero" FontSize="14" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+                    <TextBox x:Name="TxtNombre" Header="Nombre completo" Width="220" />
+                    <TextBox x:Name="TxtEspecialidad" Header="Especialidad" Width="200" />
+                    <NumberBox x:Name="NumPorcentaje" Header="% Comisión" Value="45" Minimum="1" Maximum="100" Width="130" />
+                    <Button Click="BtnNuevo_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="Nuevo" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource AccentButtonStyle}" Click="BtnGuardar_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE74E;" FontSize="14" />
+                            <TextBlock Text="Guardar" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Click="BtnDesactivar_Click" VerticalAlignment="Bottom">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE711;" FontSize="14" />
+                            <TextBlock Text="Desactivar" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Sección: Listado de barberos -->
+        <Border
+            Grid.Row="2"
+            Padding="16"
+            CornerRadius="8"
+            Background="{ThemeResource CardSurfaceBrush}"
+            BorderBrush="{ThemeResource SubtleBorderBrush}"
+            BorderThickness="1">
+            <StackPanel Spacing="12">
+                <Border
+                    Padding="10,6,10,6"
+                    CornerRadius="6"
+                    Background="{ThemeResource SecondaryHeaderBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8FD;" FontSize="14" Foreground="#FFE8E8E8" />
+                        <TextBlock Text="Barberos y Estilistas Registrados" FontSize="14" FontWeight="SemiBold" Foreground="#FFE8E8E8" />
+                    </StackPanel>
+                </Border>
+
+                <ListView
+                    x:Name="LstBarberos"
+                    SelectionChanged="LstBarberos_SelectionChanged"
+                    BorderBrush="{ThemeResource SubtleBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Background="{ThemeResource ListSurfaceBrush}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="12"
+                                CornerRadius="6"
+                                Background="{ThemeResource CardItemSurfaceBrush}"
+                                BorderBrush="{ThemeResource SubtleBorderBrush}"
+                                BorderThickness="1"
+                                Margin="0,4,0,4">
+                                <TextBlock
+                                    Text="{Binding ResumenTexto}"
+                                    FontWeight="SemiBold"
+                                    Foreground="#FFFFFFFF"
+                                    Padding="8" />
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

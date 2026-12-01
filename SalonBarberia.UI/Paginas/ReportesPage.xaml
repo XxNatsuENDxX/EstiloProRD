@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SalonBarberia.UI.Paginas.ReportesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Spacing="18" Padding="0,0,16,16">
+            <!-- Título de la página con Acrylic -->
+            <Border
+                Padding="16,12,16,12"
+                CornerRadius="8"
+                Background="{ThemeResource AcrylicCardBrush}"
+                BorderBrush="{ThemeResource SubtleBorderBrush}"
+                BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE9D2;" FontSize="18" Foreground="{ThemeResource AccentTextBrush}" />
+                    <TextBlock Text="Comisiones y Reportes Gerenciales" Style="{StaticResource SectionHeaderTextBlockStyle}" Margin="0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Sección 1: Comisiones -->
+            <Border
+                Padding="16"
+                CornerRadius="8"
+                Background="{ThemeResource CardSurfaceBrush}"
+                BorderBrush="{ThemeResource SubtleBorderBrush}"
+                BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <Border
+                        Padding="10,6,10,6"
+                        CornerRadius="6"
+                        Background="{ThemeResource AccentGradientBrush}">
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8C7;" FontSize="14" Foreground="#FFFFFFFF" />
+                            <TextBlock Text="Comisiones Generadas" FontSize="14" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+                        <ComboBox x:Name="CboEstadoComision" Header="Estado" Width="160" />
+                        <Button Click="BtnFiltrarComisiones_Click" VerticalAlignment="Bottom">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE721;" FontSize="14" />
+                                <TextBlock Text="Filtrar Comisiones" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource AccentButtonStyle}" Click="BtnPagarComision_Click" VerticalAlignment="Bottom">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE73E;" FontSize="14" />
+                                <TextBlock Text="Marcar Comisión como Pagada" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <ListView
+                        x:Name="LstComisiones"
+                        MaxHeight="220"
+                        BorderBrush="{ThemeResource SubtleBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="{ThemeResource ListSurfaceBrush}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Padding="12"
+                                    CornerRadius="6"
+                                    Background="{ThemeResource CardItemSurfaceBrush}"
+                                    BorderBrush="{ThemeResource SubtleBorderBrush}"
+                                    BorderThickness="1"
+                                    Margin="0,2,0,2">
+                                    <Grid ColumnSpacing="12" Padding="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130" />
+                                            <ColumnDefinition Width="140" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="100" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="Fecha" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding FechaTexto}" Foreground="#FFE8E8E8" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="Barbero" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding BarberoNombre}" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock Text="Servicio" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding MontoServicio}" Foreground="#FFE8E8E8" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                                            <TextBlock Text="Insumo" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding CostoInsumo}" Foreground="#FFE8E8E8" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="4" VerticalAlignment="Center">
+                                            <TextBlock Text="Comisión" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding MontoComision}" FontWeight="SemiBold" Foreground="{ThemeResource AccentTextBrush}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="5" VerticalAlignment="Center">
+                                            <TextBlock Text="Estado" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding EstadoTexto}" FontWeight="SemiBold" Foreground="{ThemeResource StatusTextBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+
+            <!-- Sección 2: Reporte resumen por barbero con Acrylic -->
+            <Border
+                Padding="16"
+                CornerRadius="8"
+                Background="{ThemeResource AcrylicCardBrush}"
+                BorderBrush="{ThemeResource SubtleBorderBrush}"
+                BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <Border
+                        Padding="10,6,10,6"
+                        CornerRadius="6"
+                        Background="{ThemeResource AccentGradientBrush}">
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE9D9;" FontSize="14" Foreground="#FFFFFFFF" />
+                            <TextBlock Text="Resumen de Ingresos y Comisiones por Barbero" FontSize="14" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+                        <DatePicker x:Name="DpDesde" Header="Desde" />
+                        <DatePicker x:Name="DpHasta" Header="Hasta" />
+                        <Button Click="BtnResumen_Click" VerticalAlignment="Bottom">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE9D2;" FontSize="14" />
+                                <TextBlock Text="Generar Resumen" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <ListView
+                        x:Name="LstResumen"
+                        MaxHeight="180"
+                        BorderBrush="{ThemeResource SubtleBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="{ThemeResource ListSurfaceBrush}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Padding="12"
+                                    CornerRadius="6"
+                                    Background="{ThemeResource CardItemSurfaceBrush}"
+                                    BorderBrush="{ThemeResource SubtleBorderBrush}"
+                                    BorderThickness="1"
+                                    Margin="0,2,0,2">
+                                    <TextBlock
+                                        Text="{Binding ResumenTexto}"
+                                        FontWeight="SemiBold"
+                                        Foreground="#FFFFFFFF"
+                                        Padding="8" />
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+
+            <!-- Sección 3: Alertas de inventario crítico -->
+            <Border
+                Padding="16"
+                CornerRadius="8"
+                Background="{ThemeResource CardSurfaceBrush}"
+                BorderBrush="{ThemeResource SubtleBorderBrush}"
+                BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <Border
+                        Padding="10,6,10,6"
+                        CornerRadius="6"
+                        Background="{ThemeResource SecondaryHeaderBrush}">
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7BA;" FontSize="14" Foreground="#FFE8E8E8" />
+                            <TextBlock Text="Alertas de Inventario (Stock Bajo o Crítico)" FontSize="14" FontWeight="SemiBold" Foreground="#FFE8E8E8" />
+                        </StackPanel>
+                    </Border>
+
+                    <ListView
+                        x:Name="LstAlertasStock"
+                        MaxHeight="160"
+                        BorderBrush="{ThemeResource SubtleBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="{ThemeResource ListSurfaceBrush}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Padding="12"
+                                    CornerRadius="6"
+                                    Background="{ThemeResource CardItemSurfaceBrush}"
+                                    BorderBrush="{ThemeResource SubtleBorderBrush}"
+                                    BorderThickness="1"
+                                    Margin="0,2,0,2">
+                                    <Grid ColumnSpacing="16" Padding="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="220" />
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="120" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="Nombre" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="Stock" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding Stock}" Foreground="#FFE8E8E8" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock Text="Estado" FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
+                                            <TextBlock Text="{Binding EstadoStockTexto}" FontWeight="SemiBold" Foreground="{ThemeResource StatusTextBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
